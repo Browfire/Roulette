@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ruleta de colores para elegir elementos al azar de forma simple y offline."
+    />
+    <title>Ruleta de colores</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
+    <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
+
+    <main class="app">
+      <header class="app-header">
+        <h1>Ruleta de colores</h1>
+        <p>Escribe tus opciones, gira y obtén una selección aleatoria.</p>
+      </header>
+
+      <section
+        class="panel panel-input"
+        aria-label="Configuración de la ruleta"
+      >
+        <label for="itemsInput" class="label"
+          >Elementos (uno por línea o separados por coma)</label
+        >
+        <textarea
+          id="itemsInput"
+          class="input"
+          rows="5"
+          placeholder="Pizza
+Sushi
+Hamburguesa
+Ensalada"
+        ></textarea>
+
+        <div class="actions">
+          <button id="spinBtn" class="btn btn-primary" type="button">
+            Girar
+          </button>
+          <button id="clearBtn" class="btn btn-ghost" type="button">
+            Limpiar
+          </button>
+        </div>
+
+        <p id="helperText" class="helper" role="status" aria-live="polite">
+          Agrega al menos 2 elementos para girar.
+        </p>
+      </section>
+
+      <section class="panel panel-wheel" aria-label="Ruleta">
+        <div class="wheel-wrap">
+          <div class="pointer" aria-hidden="true"></div>
+          <div
+            id="wheel"
+            class="wheel"
+            role="img"
+            aria-label="Ruleta de selección aleatoria"
+          >
+            <div id="labelsLayer" class="wheel-labels" aria-hidden="true"></div>
+            <div class="wheel-center" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <span class="result-caption">Resultado</span>
+          <strong id="resultText">Aún no hay selección</strong>
+        </div>
+      </section>
+    </main>
+
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>
